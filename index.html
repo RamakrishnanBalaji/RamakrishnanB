@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://sairamakrishnan.blogspot.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self' https://api.github.com https://*.blogspot.com https://*.blogspot.in; frame-src https://www.instagram.com https://www.linkedin.com; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0a2a5e">
+<title>Ramakrishnan B | Tools, Tech, Finance &amp; Law</title>
+<meta name="description" content="Free tools and tech solutions that reduce manual work, plus blogs on tech, finance and law. Accuracy assured.">
+<meta property="og:title" content="Ramakrishnan B | Tools, Tech, Finance &amp; Law">
+<meta property="og:description" content="Free tools and tech solutions that reduce manual work, plus blogs on tech, finance and law.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a2a5e'/%3E%3Crect x='9' y='9' width='14' height='14' rx='2' transform='rotate(45 16 16)' fill='%2312a150'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a2a5e;--blue:#1c4e9d;--blue2:#2f6fd0;--green:#12a150;--green2:#0b7f3c;--mint:#7be0a4;--bg:#fff;--alt:#f3f7fc;--ink:#12233f;--mute:#566782;--line:#dbe4f0;--r:14px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,'Noto Sans Tamil',system-ui,sans-serif}
+a{color:inherit}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:3px solid var(--green);box-shadow:0 2px 12px rgba(10,42,94,.08)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:12px}
+.logo{font:700 1.15rem Sora,sans-serif;text-decoration:none;color:var(--navy)}.logo::before{content:"";display:inline-block;width:10px;height:10px;background:var(--green);border-radius:2px;margin-right:9px;transform:rotate(45deg)}
+nav{display:flex;gap:20px;font-size:.92rem;font-weight:500;overflow-x:auto}
+nav a{text-decoration:none;color:var(--blue);white-space:nowrap;padding:4px 0;border-bottom:2px solid transparent}nav a:hover{color:var(--green2);border-color:var(--green)}
+.heroband{position:relative;overflow:hidden;color:#fff;background:radial-gradient(circle at 80% 20%,rgba(18,161,80,.35),transparent 45%),linear-gradient(135deg,#071d44 0%,var(--navy) 45%,var(--blue) 100%)}
+.heroband::before{content:"";position:absolute;inset:0;opacity:.5;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:linear-gradient(to bottom,#000 40%,transparent);mask-image:linear-gradient(to bottom,#000 40%,transparent)}
+#net{position:absolute;inset:0;width:100%;height:100%}
+.hero{position:relative;padding:80px 20px 80px;display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center}
+.me{width:250px;height:250px;border-radius:50%;object-fit:cover;border:5px solid var(--green);box-shadow:0 0 0 9px rgba(255,255,255,.13),0 24px 48px rgba(0,0,0,.4);background:#0a2a5e}
+@media(max-width:780px){.hero{grid-template-columns:1fr;gap:28px;padding:48px 20px 60px}.me{order:-1;width:150px;height:150px}}
+.eyebrow{color:var(--green2);font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:.78rem}
+.heroband .eyebrow{color:var(--mint)}
+h1{font:700 clamp(2.2rem,5.6vw,3.8rem)/1.1 Sora,sans-serif;margin:.35em 0 .45em;max-width:820px}
+h1 em{color:var(--mint);font-style:normal}
+.lead{max-width:640px;color:#d3e0f5;font-size:1.1rem}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.chips span{border:1px solid rgba(255,255,255,.28);padding:4px 14px;border-radius:99px;font-size:.85rem;background:rgba(255,255,255,.07)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{font-family:inherit;cursor:pointer;padding:11px 22px;border-radius:8px;border:1.5px solid var(--blue);color:var(--blue);text-decoration:none;font-weight:600;font-size:.92rem;background:#fff;transition:.2s}
+.btn:hover{border-color:var(--green2);color:var(--green2)}
+.btn.pri{background:var(--green2);border-color:var(--green2);color:#fff}.btn.pri:hover{background:#086330;border-color:#086330;color:#fff}
+.heroband .btn:not(.pri){background:transparent;border-color:rgba(255,255,255,.6);color:#fff}.heroband .btn:not(.pri):hover{background:#fff;color:var(--navy)}
+section{padding:64px 0}section:nth-of-type(even){background:var(--alt)}
+h2{font:700 clamp(1.6rem,4vw,2.2rem) Sora,sans-serif;margin:.2em 0 .3em;color:var(--navy)}
+section h2::after{content:"";display:block;width:54px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--green),var(--blue2));margin-top:10px}
+.sub{color:var(--mute);margin:14px 0 28px;max-width:640px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+input,select{font:inherit;padding:10px 14px;border-radius:8px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}input:focus,select:focus{border-color:var(--blue2)}
+input{flex:1;min-width:200px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:10px;transition:.2s;box-shadow:0 2px 8px rgba(10,42,94,.05)}
+.card:hover{transform:translateY(-4px);border-top-color:var(--green);box-shadow:0 12px 26px rgba(10,42,94,.13)}
+.card h3{margin:0;font:600 1.08rem Sora,sans-serif;color:var(--navy);text-transform:capitalize}
+.card p{margin:0;color:var(--mute);font-size:.93rem;flex:1}
+.meta{display:flex;gap:8px;flex-wrap:wrap;font-size:.78rem;color:var(--mute);align-items:center}
+.tag{background:#e3f6ea;color:var(--green2);padding:2px 10px;border-radius:99px;font-weight:600}
+.links{display:flex;gap:14px;font-weight:600;font-size:.9rem}
+.links a{color:var(--blue);text-decoration:none}.links a:hover{color:var(--green2);text-decoration:underline}
+.thumb{height:150px;border-radius:10px;background:linear-gradient(135deg,var(--blue),var(--green)) center/cover}
+.note{color:var(--mute);padding:20px;border:1.5px dashed var(--line);border-radius:var(--r);background:#fff;grid-column:1/-1}
+.social{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
+.embed{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px;overflow:hidden}
+.embed iframe{width:100%;border:0;border-radius:10px;background:#fff}
+.embed h3{margin:0 0 10px;color:var(--navy)}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(7,29,68,.7);display:none;overflow:auto;padding:30px 14px}
+.modal.open{display:block}
+.modal article{max-width:760px;margin:0 auto;background:#fff;border-radius:var(--r);padding:28px;position:relative;border-top:5px solid var(--green);overflow-wrap:anywhere}
+.modal img{max-width:100%;height:auto;border-radius:10px}.modal pre{overflow:auto;background:var(--alt);padding:12px;border-radius:8px}
+.modal h2{font-size:1.9rem}.modal a{color:var(--blue)}.close{position:absolute;top:10px;right:14px;border:0;background:none;color:var(--ink);font-size:1.8rem;line-height:1;cursor:pointer}
+noscript .note{margin:20px}
+footer{padding:30px 0;background:var(--navy);color:#c4d3ea;font-size:.9rem;border-top:4px solid var(--green)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer small{display:block;width:100%;color:#9fb3d3}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <a class="logo" href="#top">Ramakrishnan B</a>
+  <nav aria-label="Main"><a href="#tools">Tools</a><a href="#blog">Blog</a><a href="#social">Social</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main id="top">
+<div class="heroband"><canvas id="net" aria-hidden="true"></canvas><div class="wrap hero">
+  <div>
+  <div class="eyebrow">Tech · Finance · Law</div>
+  <h1>Tools that cut manual work, <em>accuracy assured.</em></h1>
+  <p class="lead">Free tools and tech solutions I build and share, plus blogs on varied topics. Open any tool right in your browser, anytime, from anywhere.</p>
+  <div class="btns"><a class="btn pri" href="#tools">Try my tools</a><a class="btn" href="#blog">Read the blog</a></div>
+  <div class="chips"><span>Automation</span><span>Finance</span><span>Law</span><span>Open &amp; free to use</span></div>
+</div>
+  <img class="me" id="me" alt="Ramakrishnan B" width="250" height="250">
+</div></div>
+
+<noscript><div class="note">This site needs JavaScript to list tools and posts. You can still visit my <a href="https://github.com/ramakrishnanb">GitHub</a> and <a href="https://sairamakrishnan.blogspot.com">blog</a> directly.</div></noscript>
+
+<section id="tools"><div class="wrap">
+  <div class="eyebrow">Live from GitHub</div>
+  <h2>My tools</h2>
+  <p class="sub">This list updates itself from my GitHub repositories. Add a repo or a description there and it appears here.</p>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search tools…" aria-label="Search tools">
+    <select id="sort" aria-label="Sort tools"><option value="updated">Recently updated</option><option value="name">Name A–Z</option><option value="stars">Most starred</option></select>
+  </div>
+  <div id="toolGrid" class="grid" aria-live="polite"><div class="note">Loading tools…</div></div>
+</div></section>
+
+<section id="blog"><div class="wrap">
+  <div class="eyebrow">Latest writing</div>
+  <h2>From the blog</h2>
+  <p class="sub">Posts written here on this site, plus the latest from my Blogger blog, all in one place.</p>
+  <div id="blogGrid" class="grid" aria-live="polite"><div class="note">Loading posts…</div></div>
+  <div class="btns"><a class="btn" id="blogAll" target="_blank" rel="noopener">All posts ↗</a></div>
+</div></section>
+
+<section id="social"><div class="wrap">
+  <div class="eyebrow">Beyond the code</div>
+  <h2>LinkedIn &amp; Instagram</h2>
+  <p class="sub">Featured posts. Follow me for more.</p>
+  <div id="socialGrid" class="social"></div>
+  <div class="btns"><a class="btn" id="liLink" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" id="igLink" target="_blank" rel="noopener">Instagram ↗</a></div>
+</div></section>
+<section id="contact"><div class="wrap">
+  <div class="eyebrow">Get in touch</div>
+  <h2>Contact</h2>
+  <p class="sub">Questions, feedback, or an idea for a new tool? Write to me and I will get back to you.</p>
+  <div class="btns"><a class="btn pri" id="mailBtn">✉ <span id="mailText"></span></a><button class="btn" id="copyMail" type="button">Copy email</button></div>
+  <div class="btns" id="contactLinks"></div>
+</div></section>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Blog post"><article><button class="close" id="closeBtn" aria-label="Close post">×</button><div id="postBody"></div></article></div>
+
+<footer><div class="wrap">
+  <span>© <span id="yr">2026</span> Ramakrishnan B</span>
+  <span>Tool list and blog update automatically.</span>
+  <small>Content on this site is for general information only and is not legal, tax or financial advice. Please consult a qualified professional for your specific situation.</small>
+</div></footer>
+
+<script src="vendor/marked.min.js"></script>
+<script src="vendor/purify.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
