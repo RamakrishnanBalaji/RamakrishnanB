@@ -18,8 +18,8 @@ window.SITE_CONFIG = {
   linkedinProfile: "https://www.linkedin.com/in/ramakrishnan-b-26950413a/",
   instagramProfile: "https://www.instagram.com/p/Dgxx0hDoLI4/",
   // Instagram: paste post or reel links, e.g. "https://www.instagram.com/p/XXXXXXXX/"
-  instagramPosts: [],
+  instagramPosts: ["https://www.instagram.com/p/Dgxx0hDoLI4/"],
   // LinkedIn: on a post click ••• > Embed this post > copy the iframe src, e.g.
   // "https://www.linkedin.com/embed/feed/update/urn:li:share:1234567890"
-  linkedinEmbeds: []
+  linkedinEmbeds: ["https://www.linkedin.com/in/ramakrishnan-b-26950413a/"]
 };
