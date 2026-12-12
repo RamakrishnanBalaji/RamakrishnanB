@@ -21,5 +21,5 @@ window.SITE_CONFIG = {
   instagramPosts: ["https://www.instagram.com/p/Dgxx0hDoLI4/"],
   // LinkedIn: on a post click ••• > Embed this post > copy the iframe src, e.g.
   // "https://www.linkedin.com/embed/feed/update/urn:li:share:1234567890"
-  linkedinEmbeds: ["https://www.linkedin.com/in/ramakrishnan-b-26950413a/"]
+  linkedinEmbeds: ["<iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7536601969382154240" height="497" width="504" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>"]
 };
