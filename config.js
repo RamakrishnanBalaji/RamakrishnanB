@@ -15,8 +15,8 @@ window.SITE_CONFIG = {
   // featuredTools: [{ name: "Payroll Consolidator", description: "Consolidate payroll files in one click", url: "https://ramakrishnanbalaji.github.io/payroll-consolidator/", code: "https://github.com/ramakrishnanbalaji/payroll-consolidator", tag: "Excel" }],
   featuredTools: [],
   blogUrl: "https://sairamakrishnan.blogspot.com",
-  linkedinProfile: "https://www.linkedin.com/in/YOUR-PROFILE/",
-  instagramProfile: "https://www.instagram.com/YOUR-HANDLE/",
+  linkedinProfile: "https://www.linkedin.com/in/ramakrishnan-b-26950413a/",
+  instagramProfile: "https://www.instagram.com/p/Dgxx0hDoLI4/",
   // Instagram: paste post or reel links, e.g. "https://www.instagram.com/p/XXXXXXXX/"
   instagramPosts: [],
   // LinkedIn: on a post click ••• > Embed this post > copy the iframe src, e.g.
