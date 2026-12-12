@@ -9,7 +9,7 @@ window.SITE_CONFIG = {
   email: "vbramki@zohomail.in",              // shown in the Contact section
   postsPath: "posts",                        // folder for your own posts (.md files)
   // Update this file to change the profile photo.
-  profilePhoto: "images/profile.png",
+  profilePhoto: "images/profile.png?v=c195ab4",
   // Use download for tools that are files rather than hosted web apps.
   featuredTools: [{
     name: "Payroll Consolidator",
