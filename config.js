@@ -1,7 +1,7 @@
 /* ===== EDIT THIS FILE to change links and settings ===== */
 window.SITE_CONFIG = {
   githubUser: "ramakrishnanbalaji",
-  siteRepo: "ramakrishnanbalaji.github.io",                 // repo that holds this site
+  siteRepo: "RamakrishnanB",                 // repo that holds this site
   // Show only repos that have this GitHub topic (add it on the repo page with the gear icon next to About).
   // Leave "" to show ALL your public repos automatically. Example: "tool"
   requireTopic: "",
@@ -21,5 +21,5 @@ window.SITE_CONFIG = {
   instagramPosts: ["https://www.instagram.com/p/Dgxx0hDoLI4/"],
   // LinkedIn: on a post click ••• > Embed this post > copy the iframe src, e.g.
   // "https://www.linkedin.com/embed/feed/update/urn:li:share:1234567890"
-  linkedinEmbeds: ["<iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7536601969382154240" height="497" width="504" frameborder="0" allowfullscreen="" title="Embedded post"></iframe>"]
+  linkedinEmbeds: ["https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7536601969382154240"]
 };
