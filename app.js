@@ -45,19 +45,20 @@ async function loadRepos() {
 function renderRepos() {
   const q = $("#q").value.toLowerCase().trim(), s = $("#sort").value;
   const match = r => `${r.name} ${r.description || ""} ${r.language || ""}`.toLowerCase().includes(q);
-  const manual = (C.featuredTools || []).map(t => ({name: t.name || "Tool", description: t.description, homepage: t.url, language: t.tag, stars: null, pushed: null, url: t.code || "", pages: false}));
+  const manual = (C.featuredTools || []).map(t => ({name: t.name || "Tool", description: t.description, homepage: t.url, download: t.download, downloadName: t.downloadName, language: t.tag, stars: null, pushed: null, url: t.code || "", pages: false}));
   const names = manual.map(m => m.name.toLowerCase());
-  const auto = repos.filter(r => !names.includes(r.name.toLowerCase()) && match(r));
+  const auto = repos.filter(r => !(C.excludeRepos || []).includes(r.name) && !names.includes(r.name.toLowerCase()) && match(r));
   auto.sort((a, b) => s === "name" ? a.name.localeCompare(b.name) : s === "stars" ? b.stars - a.stars : new Date(b.pushed) - new Date(a.pushed));
   const list = [...manual.filter(match), ...auto];
   const user = encodeURIComponent(C.githubUser);
   let html = list.map(r => {
     const live = safeUrl(r.homepage) || (r.pages ? `https://${C.githubUser}.github.io/${encodeURIComponent(r.name)}/` : "");
+    const download = safeUrl(r.download);
     const code = safeUrl(r.url);
     return `<article class="card"><h3>${esc(r.name.replace(/[-_]/g, " "))}</h3>
       <p>${esc(r.description || "A tool from my GitHub.")}</p>
       <div class="meta">${r.language ? `<span class="tag">${esc(r.language)}</span>` : ""}${r.stars !== null ? `<span>★ ${r.stars}</span>` : ""}${r.pushed ? `<span>Updated ${fmt(r.pushed, {month:"short", year:"numeric"})}</span>` : ""}</div>
-      <div class="links">${live ? `<a href="${esc(live)}" target="_blank" rel="noopener">Open tool ↗</a>` : ""}${code ? `<a href="${esc(code)}" target="_blank" rel="noopener">Code</a>` : ""}</div></article>`;
+      <div class="links">${download ? `<a href="${esc(download)}" data-download="${esc(download)}" data-filename="${esc(r.downloadName || r.name + ".html")}" aria-live="polite">Download tool ↓</a>` : live ? `<a href="${esc(live)}" target="_blank" rel="noopener">Open tool ↗</a>` : ""}${code ? `<a href="${esc(code)}" target="_blank" rel="noopener">Code</a>` : ""}</div></article>`;
   }).join("");
   if (loadFailed) html += `<div class="note">Couldn't load the full list from GitHub right now. <a href="https://github.com/${user}?tab=repositories">View all my repositories on GitHub ↗</a></div>`;
   else if (!list.length) html = `<div class="note">${q ? "No tools match your search." : "No public tools found yet. Check that your repositories are public and that githubUser in config.js is correct."}</div>`;
@@ -65,6 +66,35 @@ function renderRepos() {
 }
 $("#q").addEventListener("input", renderRepos);
 $("#sort").addEventListener("change", renderRepos);
+$("#toolGrid").addEventListener("click", async e => {
+  const link = e.target.closest("a[data-download]");
+  if (!link) return;
+  e.preventDefault();
+  const label = link.textContent;
+  link.textContent = "Preparing download…";
+  link.setAttribute("aria-busy", "true");
+  try {
+    const response = await fetch(link.dataset.download);
+    if (!response.ok) throw new Error(`Download failed with status ${response.status}`);
+    const blob = await response.blob();
+    const objectUrl = URL.createObjectURL(blob);
+    const file = document.createElement("a");
+    file.href = objectUrl;
+    file.download = link.dataset.filename;
+    file.hidden = true;
+    document.body.append(file);
+    file.click();
+    file.remove();
+    setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+    link.textContent = "Downloaded ✓";
+  } catch (e) {
+    console.error("Tool download failed:", e);
+    link.textContent = "Download failed — try again";
+  } finally {
+    link.removeAttribute("aria-busy");
+    setTimeout(() => { if (link.isConnected) link.textContent = label; }, 2500);
+  }
+});
 
 /* ---------- Blog: own posts + Blogger ---------- */
 let own = [];
@@ -145,23 +175,21 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && modal.clas
 
 /* ---------- Social ---------- */
 function loadSocial() {
-  [["#liLink", C.linkedinProfile], ["#igLink", C.instagramProfile]].forEach(([id, u]) => {
-    const el = $(id), url = safeUrl(u);
-    if (isPlaceholder(u) || !url) el.hidden = true; else el.href = url;
+  const profiles = [
+    {name: "LinkedIn", value: C.linkedinProfile, host: /^(www\.)?linkedin\.com$/, path: /^\/in\/([^/]+)/},
+    {name: "Instagram", value: C.instagramProfile, host: /^(www\.)?instagram\.com$/, path: /^\/([^/]+)/, prefix: "@"}
+  ].flatMap(profile => {
+    const href = safeUrl(profile.value);
+    if (isPlaceholder(profile.value) || !href) return [];
+    const url = new URL(href);
+    const match = url.pathname.match(profile.path);
+    if (!profile.host.test(url.hostname) || !match) return [];
+    return [{name: profile.name, href, handle: `${profile.prefix || ""}${match[1]}`}];
   });
-  const sb = 'sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"';
-  const parts = [];
-  (C.linkedinEmbeds || []).forEach(src => {
-    if (/^https:\/\/www\.linkedin\.com\/embed\//.test(src)) parts.push(`<div class="embed"><h3>LinkedIn</h3><iframe src="${esc(src)}" height="520" loading="lazy" title="LinkedIn post" ${sb}></iframe></div>`);
-  });
-  (C.instagramPosts || []).forEach(u => {
-    try {
-      const x = new URL(u);
-      const m = x.pathname.match(/^\/(p|reel|tv)\/([\w-]+)/);
-      if (/^(www\.)?instagram\.com$/.test(x.hostname) && m) parts.push(`<div class="embed"><h3>Instagram</h3><iframe src="https://www.instagram.com/${m[1]}/${m[2]}/embed" height="560" loading="lazy" title="Instagram post" ${sb}></iframe></div>`);
-    } catch (e) {}
-  });
-  $("#socialGrid").innerHTML = parts.join("") || `<div class="note">Featured posts will appear here. Follow me using the buttons below.</div>`;
+  $("#socialGrid").innerHTML = profiles.length ? profiles.map(profile =>
+    `<article class="card"><div class="eyebrow">Social profile</div><h3>${esc(profile.name)}</h3>
+      <p>${esc(profile.handle)}</p><div class="links"><a href="${esc(profile.href)}" target="_blank" rel="noopener">View profile ↗</a></div></article>`
+  ).join("") : `<div class="note">Add your social profile links in config.js to display them here.</div>`;
 }
 
 /* ---------- Tech background ---------- */
