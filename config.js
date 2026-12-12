@@ -7,7 +7,6 @@ window.SITE_CONFIG = {
   requireTopic: "",
   email: "vbramki@zohomail.in",              // shown in the Contact section
   postsPath: "posts",                        // folder for your own posts (.md files)
-  excludeRepos: ["RamakrishnanB", "ramakrishnanbalaji.github.io", "ramki-aiwing.github.io"],  // repos NOT shown as tools
   // Your photo. Best: upload a square photo to the repo as images/profile.jpg and use "images/profile.jpg".
   // Until then your Blogger profile photo is used.
   // To change it: replace images/profile.jpg in the repo (same name) or point this line to a new file.
