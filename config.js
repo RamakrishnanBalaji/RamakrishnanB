@@ -8,10 +8,8 @@ window.SITE_CONFIG = {
   excludeRepos: ["RamakrishnanB", "PAYROLL-CONSOLIDATOR-V1"],
   email: "vbramki@zohomail.in",              // shown in the Contact section
   postsPath: "posts",                        // folder for your own posts (.md files)
-  // Your photo. Best: upload a square photo to the repo as images/profile.jpg and use "images/profile.jpg".
-  // Until then your Blogger profile photo is used.
-  // To change it: replace images/profile.jpg in the repo (same name) or point this line to a new file.
-  profilePhoto: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi6LlxG83x530xomwxSTbJdq73rYAp-xei5_34bIPdorg7iBdkJhhqGeZxvw0dzD9_1ZmSZv9ihgBRIE-lhp3yyqQo5GIhcZdRB0iQOa1nyHg8L3nESAeRmhyphenhyphenf772p26L9oYKB9lokakoA7WjKA9CrH7nHQ7b2C1WF9aw7khEqMaaX1M28/s480/DSC_0063.JPG",
+  // Update this file to change the profile photo.
+  profilePhoto: "images/profile.png",
   // Use download for tools that are files rather than hosted web apps.
   featuredTools: [{
     name: "Payroll Consolidator",
